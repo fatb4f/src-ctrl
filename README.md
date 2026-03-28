@@ -1,18 +1,36 @@
 # Repo Control Plane Proposal Artifacts
 
+## Layout
+
+Root contains the current proposal artifacts:
+
+- `README.md`
+- `repo-control-plane.template.yaml`
+- `repo-control-plane-manifest.schema.json`
+- `semantic_anchor_catalog.json`
+
+`scratch/` contains prose, working notes, supporting docs, and source-derived material:
+
+- `scratch/problem_set.md`
+- `scratch/semantic_anchor_summary.md`
+- `scratch/git-workflow.md`
+- `scratch/token-burn-patterns.md`
+- `scratch/parsed_corpus_index.json`
+- prior scratch notes and thread consolidations
+
 ## Proposal Map
 
 Use the proposal set in this order:
 
-1. `problem_set.md`
+1. `scratch/problem_set.md`
    - request intent, motivation, constraints, approval questions
-2. `semantic_anchor_summary.md`
+2. `scratch/semantic_anchor_summary.md`
    - normalized vocabulary and conceptual boundary map
 3. `repo-control-plane.template.yaml`
    - proposed controller shape, planes, artifacts, workflows, and policies
-4. `git-workflow.md`
+4. `scratch/git-workflow.md`
    - explicit Git realization choreography and state machine
-5. `token-burn-patterns.md`
+5. `scratch/token-burn-patterns.md`
    - recurring Git-centric token-burn patterns and why artifactization matters
 6. `semantic_anchor_catalog.json`
    - detailed anchor definitions and evidence references
@@ -21,7 +39,7 @@ Use the proposal set in this order:
 
 ## Section Index
 
-### `problem_set.md`
+### `scratch/problem_set.md`
 
 - Request Intent
 - Motivation
@@ -35,7 +53,7 @@ Use the proposal set in this order:
 - Approval Questions This Problem Set Supports
 - Expected Outcome After Approval
 
-### `semantic_anchor_summary.md`
+### `scratch/semantic_anchor_summary.md`
 
 - adapter
 - artifact
@@ -62,7 +80,7 @@ Use the proposal set in this order:
 - policies
 - projections
 
-### `git-workflow.md`
+### `scratch/git-workflow.md`
 
 - Purpose
 - Core Model
@@ -77,7 +95,7 @@ Use the proposal set in this order:
 - Artifact Mapping
 - Token-Burn Reduction Rule
 
-### `token-burn-patterns.md`
+### `scratch/token-burn-patterns.md`
 
 - Purpose
 - Confirmed Pattern
@@ -91,16 +109,16 @@ Use the proposal set in this order:
 1. Extracted `living_doc_conso.zip` into:
    - `/mnt/data/living_doc_conso_extracted`
 2. Parsed the corpus into a machine-usable index:
-   - `parsed_corpus_index.json`
+   - `scratch/parsed_corpus_index.json`
 3. Normalized recurring architecture concepts into semantic anchors:
    - `semantic_anchor_catalog.json`
 4. Generated first-pass approval artifacts:
    - `repo-control-plane-manifest.schema.json`
    - `repo-control-plane.template.yaml`
 5. Added workflow clarification artifacts:
-   - `git-workflow.md`
-   - `token-burn-patterns.md`
-   - `semantic_anchor_summary.md`
+   - `scratch/git-workflow.md`
+   - `scratch/token-burn-patterns.md`
+   - `scratch/semantic_anchor_summary.md`
 
 ## Design center
 
@@ -129,11 +147,7 @@ Review the following first:
 ## Files
 
 - `README.md`
-- `problem_set.md`
-- `semantic_anchor_summary.md`
-- `git-workflow.md`
-- `token-burn-patterns.md`
-- `parsed_corpus_index.json`
 - `semantic_anchor_catalog.json`
 - `repo-control-plane-manifest.schema.json`
 - `repo-control-plane.template.yaml`
+- `scratch/`

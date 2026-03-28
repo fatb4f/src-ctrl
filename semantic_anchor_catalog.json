@@ -1,0 +1,1607 @@
+{
+  "catalog_version": "0.1.0",
+  "source_archive": "living_doc_conso.zip",
+  "source_directory": "/mnt/data/living_doc_conso_extracted",
+  "normalization_objective": "Generate a repo control plane controller architecture from normalized semantic anchors across the uploaded corpus.",
+  "anchor_count": 25,
+  "anchors": [
+    {
+      "anchor_id": "authority.kernel",
+      "kind": "authority",
+      "title": "Kernel Authority",
+      "canonical_terms": [
+        "kernel authority",
+        "authority layer"
+      ],
+      "aliases": [
+        "contracts authority",
+        "policy authority"
+      ],
+      "description": "Canonical source of contracts, legality, projection, and drift control. Adapters must not become policy authority.",
+      "relations": {
+        "governs": [
+          "projection.config",
+          "policy.llm_last",
+          "plane.control.public",
+          "plane.control.deterministic"
+        ],
+        "constrains": [
+          "tool.hk",
+          "tool.just",
+          "tool.mise",
+          "adapter.git.gix",
+          "adapter.diff.sem"
+        ]
+      },
+      "query_terms": [
+        "kernel authority",
+        "authority remains above",
+        "not.*policy authority",
+        "projected/generated"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 218,
+          "line_end": 220,
+          "snippet": "kernel authority\n  -> contracts / projections / drift checks / admissibility\n```"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 233,
+          "line_end": 235,
+          "snippet": "* **authority remains above all of them**, with projected config and drift controls\n\nThat is the clearest architectural direction discussed in the thread."
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 87,
+          "line_end": 89,
+          "snippet": "* `hk.pkl` should be **projected/generated**, not treated as authority\n* `just-mcp` should expose small repo verbs, not raw `hk` internals\n* `code-mcp` is only for debugging, generation, or migration work"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 54,
+          "line_end": 56,
+          "snippet": "* **treat `hk.pkl` as adapter config, not kernel authority**\n* **prefer explicit `mise x ...` / `mise run ...` composition inside hook steps**\n* **avoid making `hk` the source of truth for tool installation or policy**"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 49,
+          "line_end": 51,
+          "snippet": "* adapters should not become policy authority \n\nSo, mapped into your model, the thread points toward:"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 7,
+          "line_end": 9,
+          "snippet": "- **Kernel authority**: contracts, generated bindings, CUE legality/admission, Jsonnet projection\n- **`just`**: public repo command API\n- **`mise`**: toolchain/runtime/environment substrate"
+        }
+      ]
+    },
+    {
+      "anchor_id": "plane.control.public",
+      "kind": "plane",
+      "title": "Public Control Plane",
+      "canonical_terms": [
+        "public control plane",
+        "public command api"
+      ],
+      "aliases": [
+        "operator surface",
+        "front door"
+      ],
+      "description": "Stable human- and agent-facing control surface for invoking repo workflows.",
+      "relations": {
+        "implemented_by": [
+          "tool.bashly",
+          "tool.just"
+        ],
+        "depends_on": [
+          "tool.mise"
+        ]
+      },
+      "query_terms": [
+        "public (control plane|command api)",
+        "only top-level human/agent command surface",
+        "only real front door"
+      ],
+      "evidence_refs": [
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 45,
+          "line_end": 47,
+          "snippet": "* `just` is the public command API\n* `mise` is the execution substrate\n* `uv` stays in the Python lane"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 20,
+          "line_end": 22,
+          "snippet": "## Public control plane\n\nUse **`just`** as the only top-level human/agent command surface."
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 42,
+          "line_end": 44,
+          "snippet": "Prefer **`mod`** over flat `import` for the public control plane.\n\n## Substrate layer"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 344,
+          "line_end": 346,
+          "snippet": "- **`just`** remains the single public command API\n- **`mise`** remains the execution substrate\n- **`uv`** remains the Python env/project/tooling layer"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 22,
+          "line_end": 24,
+          "snippet": "Use **`just`** as the only top-level human/agent command surface.\n\nThat gives you:"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 29,
+          "line_end": 31,
+          "snippet": "This matches the architecture described in the uploaded `hk`-oriented notes: `just` as sole public command API, `mise` as substrate, and adapter config projected from authority rather than hand-maintained. \n\n## Repo and Git integration"
+        }
+      ]
+    },
+    {
+      "anchor_id": "tool.bashly",
+      "kind": "tool",
+      "title": "Bashly CLI Front Door",
+      "canonical_terms": [
+        "vfox-bashly",
+        "bashly"
+      ],
+      "aliases": [
+        "public CLI"
+      ],
+      "description": "Stable human-facing CLI front door above just modules.",
+      "relations": {
+        "above": [
+          "tool.just"
+        ],
+        "part_of": [
+          "plane.control.public"
+        ]
+      },
+      "query_terms": [
+        "bashly",
+        "human-facing cli"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 7,
+          "line_end": 9,
+          "snippet": "* **`vfox-bashly`** for the public CLI\n* **`just mod`** for internal orchestration topology\n* **`mise`** as substrate for tools, tasks, and runtime setup"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 20,
+          "line_end": 22,
+          "snippet": "* **Bashly** = the only human-facing entrypoint\n* **`just mod`** = internal modular control plane\n* **`mise`** = installs tools and runs tasks"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 33,
+          "line_end": 35,
+          "snippet": "-> Bashly CLI\n    -> just modules\n      -> mise tasks"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 200,
+          "line_end": 202,
+          "snippet": "vfox-bashly\n  -> public CLI contract"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 228,
+          "line_end": 230,
+          "snippet": "* **Bashly + just mod** define the stable command surface\n* **mise** owns execution substrate\n* **gix** provides repo truth through a thin Rust/Python adapter"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 18,
+          "line_end": 20,
+          "snippet": "* **`vfox-bashly`** for the stable human-facing CLI\n* **`just mod`** for modular internal orchestration\n* **`mise`** as the substrate for tools, tasks, and runtime setup"
+        }
+      ]
+    },
+    {
+      "anchor_id": "tool.just",
+      "kind": "tool",
+      "title": "just mod Orchestration",
+      "canonical_terms": [
+        "just mod",
+        "just"
+      ],
+      "aliases": [
+        "public repo command api",
+        "workflow graph"
+      ],
+      "description": "Single public repo command API and internal orchestration graph for deterministic verbs.",
+      "relations": {
+        "part_of": [
+          "plane.control.public",
+          "plane.control.deterministic"
+        ],
+        "runs_on": [
+          "tool.mise"
+        ],
+        "exposes": [
+          "interface.just_mcp"
+        ]
+      },
+      "query_terms": [
+        "just mod",
+        "`just`",
+        "public repo command api",
+        "single public command api"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 8,
+          "line_end": 10,
+          "snippet": "* **`just mod`** for internal orchestration topology\n* **`mise`** as substrate for tools, tasks, and runtime setup\n* **deterministic local tools** underneath, instead of repeated model-driven reconstruction"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 21,
+          "line_end": 23,
+          "snippet": "* **`just mod`** = internal modular control plane\n* **`mise`** = installs tools and runs tasks\n* **policy/authority** = stays outside adapters"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 34,
+          "line_end": 36,
+          "snippet": "-> just modules\n      -> mise tasks\n        -> gix adapter / sem / hk / python validators"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 203,
+          "line_end": 205,
+          "snippet": "just mod\n  -> internal orchestration topology"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 228,
+          "line_end": 230,
+          "snippet": "* **Bashly + just mod** define the stable command surface\n* **mise** owns execution substrate\n* **gix** provides repo truth through a thin Rust/Python adapter"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 25,
+          "line_end": 27,
+          "snippet": "The thread consistently avoided making low-level tools into their own public surfaces. `hk` in particular was placed **under `just`**, not beside it, and `just-mcp` was kept intentionally small and verb-oriented rather than exposing raw adapter internals. \n\n### Implication"
+        }
+      ]
+    },
+    {
+      "anchor_id": "tool.mise",
+      "kind": "tool",
+      "title": "mise Substrate",
+      "canonical_terms": [
+        "mise"
+      ],
+      "aliases": [
+        "runtime substrate",
+        "tool substrate"
+      ],
+      "description": "Execution substrate for tools, tasks, runtime setup, and environment handling underneath just.",
+      "relations": {
+        "under": [
+          "tool.just"
+        ],
+        "hosts": [
+          "tool.hk",
+          "adapter.diff.sem",
+          "runtime.python",
+          "runtime.marimo"
+        ]
+      },
+      "query_terms": [
+        "mise.*substrate",
+        "substrate layer",
+        "toolchain/runtime/environment substrate",
+        "owns execution substrate"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 9,
+          "line_end": 11,
+          "snippet": "* **`mise`** as substrate for tools, tasks, and runtime setup\n* **deterministic local tools** underneath, instead of repeated model-driven reconstruction"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 86,
+          "line_end": 88,
+          "snippet": "* `mise` owns the tool graph and execution substrate\n* `hk.pkl` should be **projected/generated**, not treated as authority\n* `just-mcp` should expose small repo verbs, not raw `hk` internals"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 229,
+          "line_end": 231,
+          "snippet": "* **mise** owns execution substrate\n* **gix** provides repo truth through a thin Rust/Python adapter\n* **sem** adds semantic diff intelligence"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 229,
+          "line_end": 231,
+          "snippet": "* **mise** owns execution substrate\n* **gix** provides repo truth through a thin Rust/Python adapter\n* **sem** adds semantic diff intelligence"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 29,
+          "line_end": 31,
+          "snippet": "mise = tools + tasks + env substrate\npkl = configuration language\n```"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 46,
+          "line_end": 48,
+          "snippet": "* `mise` is the execution substrate\n* `uv` stays in the Python lane\n* deterministic repo control stays small and bounded"
+        }
+      ]
+    },
+    {
+      "anchor_id": "plane.control.deterministic",
+      "kind": "plane",
+      "title": "Deterministic Task Plane",
+      "canonical_terms": [
+        "deterministic local task plane",
+        "deterministic repo/workflow control plane"
+      ],
+      "aliases": [
+        "repeatable task plane",
+        "CI-friendly plane"
+      ],
+      "description": "Repeatable, scriptable, reviewable, CI-friendly plane for repo automation and artifact generation.",
+      "relations": {
+        "implemented_by": [
+          "tool.just",
+          "tool.mise",
+          "tool.hk",
+          "adapter.git.gix",
+          "adapter.diff.sem",
+          "adapter.github"
+        ],
+        "contrasts_with": [
+          "plane.workspace.exploratory"
+        ]
+      },
+      "query_terms": [
+        "deterministic (local task plane|repo/workflow control plane)",
+        "repeatable, scriptable, reviewable",
+        "CI-friendly"
+      ],
+      "evidence_refs": [
+        {
+          "file": "marimo_control_plane_map.md",
+          "line_start": 70,
+          "line_end": 72,
+          "snippet": "### 4. Deterministic local task plane \u2014 repo/app automation\n\nPut these here:"
+        },
+        {
+          "file": "marimo_control_plane_map.md",
+          "line_start": 83,
+          "line_end": 85,
+          "snippet": "**Rule:** if a capability must be repeatable, scriptable, reviewable, and CI-friendly, keep it out of ACP/MCP and put it in deterministic tasks.\n\n**Good deterministic-task examples**"
+        },
+        {
+          "file": "marimo_control_plane_map.md",
+          "line_start": 83,
+          "line_end": 85,
+          "snippet": "**Rule:** if a capability must be repeatable, scriptable, reviewable, and CI-friendly, keep it out of ACP/MCP and put it in deterministic tasks.\n\n**Good deterministic-task examples**"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 3,
+          "line_end": 5,
+          "snippet": "The thread converged on a **deterministic repo/workflow control plane** whose job is to eliminate recurring Git and repo-context token burn.\n\nThe main pattern is:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "plane.workspace.exploratory",
+      "kind": "plane",
+      "title": "Exploratory Workspace Plane",
+      "canonical_terms": [
+        "exploratory workspace layer",
+        "notebook runtime plane"
+      ],
+      "aliases": [
+        "marimo workspace",
+        "interactive plane"
+      ],
+      "description": "Interactive exploratory workspace where mutable session work happens before promotion into deterministic artifacts.",
+      "relations": {
+        "implemented_by": [
+          "runtime.marimo"
+        ],
+        "hands_off_to": [
+          "plane.control.deterministic"
+        ]
+      },
+      "query_terms": [
+        "exploratory workspace layer",
+        "notebook runtime plane",
+        "marimo belongs"
+      ],
+      "evidence_refs": [
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 161,
+          "line_end": 163,
+          "snippet": "marimo belongs in the **exploratory workspace layer**, not the repo control plane.\n\n### marimo responsibilities"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 161,
+          "line_end": 163,
+          "snippet": "marimo belongs in the **exploratory workspace layer**, not the repo control plane.\n\n### marimo responsibilities"
+        },
+        {
+          "file": "marimo_control_plane_map.md",
+          "line_start": 5,
+          "line_end": 7,
+          "snippet": "### 1. Notebook runtime plane \u2014 marimo owns this\n\nPut these here:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "runtime.marimo",
+      "kind": "runtime",
+      "title": "marimo Runtime",
+      "canonical_terms": [
+        "marimo"
+      ],
+      "aliases": [
+        "reactive notebook runtime"
+      ],
+      "description": "Notebook runtime for exploratory execution, evidence development, and human-readable analysis; not the repo control plane.",
+      "relations": {
+        "part_of": [
+          "plane.workspace.exploratory"
+        ],
+        "exports": [
+          "artifact.evidence_bundle"
+        ]
+      },
+      "query_terms": [
+        "marimo",
+        "notebook",
+        "evidence artifact"
+      ],
+      "evidence_refs": [
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 1,
+          "line_end": 3,
+          "snippet": "# Integrated Architecture: marimo, ACP/MCP, just, mise, uv, and Adapter Boundaries\n\n## Core thesis"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 14,
+          "line_end": 16,
+          "snippet": "- **marimo**: exploratory notebook/runtime surface\n- **ACP**: notebook mutation channel\n- **MCP**: structured inspection/context surface"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 82,
+          "line_end": 84,
+          "snippet": "-> script / binary / marimo / app entrypoint\n```"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 159,
+          "line_end": 161,
+          "snippet": "## marimo placement\n\nmarimo belongs in the **exploratory workspace layer**, not the repo control plane."
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 161,
+          "line_end": 163,
+          "snippet": "marimo belongs in the **exploratory workspace layer**, not the repo control plane.\n\n### marimo responsibilities"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 163,
+          "line_end": 165,
+          "snippet": "### marimo responsibilities\n\n- reactive notebook/runtime surface"
+        }
+      ]
+    },
+    {
+      "anchor_id": "adapter.git.gix",
+      "kind": "adapter",
+      "title": "Preferred Local Git Access Adapter",
+      "canonical_terms": [
+        "gix",
+        "local Git access adapter"
+      ],
+      "aliases": [
+        "gitoxide adapter",
+        "repo-fact access layer"
+      ],
+      "description": "Thin local-first Git adapter providing preferred local access to canonical Git object, worktree, and revision facts through a small API surface.",
+      "relations": {
+        "implemented_via": [
+          "bridge.python_rust.pyo3_maturin"
+        ],
+        "feeds": [
+          "artifact.repo_state",
+          "artifact.diff_state"
+        ],
+        "paired_with": [
+          "adapter.diff.sem"
+        ]
+      },
+      "query_terms": [
+        "gix.*adapter",
+        "local Git access adapter",
+        "Git/repo-state layer",
+        "repo-fact access"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 48,
+          "line_end": 50,
+          "snippet": "* **`gix`** as the canonical Git/state layer\n\nThe intended shape is a **thin-extension / thick-domain-core** design with a narrow Python API and no attempt to mirror all of Git. The recommended first functions were small primitives like `head`, `status`, `changed_files`, and revision resolution."
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 66,
+          "line_end": 68,
+          "snippet": "* **`gix` adapter** = canonical repo truth\n* **`sem`** = semantic/entity-level diff enrichment"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 66,
+          "line_end": 68,
+          "snippet": "* **`gix` adapter** = canonical repo truth\n* **`sem`** = semantic/entity-level diff enrichment"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 66,
+          "line_end": 68,
+          "snippet": "* **`gix` adapter** = canonical repo truth\n* **`sem`** = semantic/entity-level diff enrichment"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 120,
+          "line_end": 122,
+          "snippet": "* `gix` for repo truth\n* `sem` for semantic exploration\n* `mise` as runner"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 230,
+          "line_end": 232,
+          "snippet": "* **gix** provides repo truth through a thin Rust/Python adapter\n* **sem** adds semantic diff intelligence\n* **hk** handles local validation and hook execution"
+        }
+      ]
+    },
+    {
+      "anchor_id": "bridge.python_rust.pyo3_maturin",
+      "kind": "bridge",
+      "title": "PyO3 + maturin Bridge",
+      "canonical_terms": [
+        "PyO3 + maturin"
+      ],
+      "aliases": [
+        "thin Rust/Python boundary",
+        "native Python extension"
+      ],
+      "description": "Python-first native bridge used to expose narrow repo-state operations from Rust to Python.",
+      "relations": {
+        "backs": [
+          "adapter.git.gix"
+        ],
+        "runs_in": [
+          "runtime.python"
+        ]
+      },
+      "query_terms": [
+        "PyO3 \\+ maturin",
+        "Python-first native bridge",
+        "thin Rust/Python",
+        "native Python extension"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 47,
+          "line_end": 49,
+          "snippet": "* **PyO3 + maturin**\n* **`gix`** as the canonical Git/state layer"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 230,
+          "line_end": 232,
+          "snippet": "* **gix** provides repo truth through a thin Rust/Python adapter\n* **sem** adds semantic diff intelligence\n* **hk** handles local validation and hook execution"
+        },
+        {
+          "file": "git.md",
+          "line_start": 1,
+          "line_end": 3,
+          "snippet": "Yes. For a **Python-first controller**, I would choose **PyO3 + maturin** over Wasm.\n\nPyO3 is the Rust binding layer for Python and is used to create native Python extension modules. maturin is the packaging/build tool around that workflow; it supports PyO3 bindings, auto-detects them from `Cargo.toml`, and handles local development and wheel building. PyO3 also documents `abi3` support for building wheels compatible across multiple Python versions when you can live within the limited stable Python C API. ([PyO3][1])"
+        },
+        {
+          "file": "git.md",
+          "line_start": 3,
+          "line_end": 5,
+          "snippet": "PyO3 is the Rust binding layer for Python and is used to create native Python extension modules. maturin is the packaging/build tool around that workflow; it supports PyO3 bindings, auto-detects them from `Cargo.toml`, and handles local development and wheel building. PyO3 also documents `abi3` support for building wheels compatible across multiple Python versions when you can live within the limited stable Python C API. ([PyO3][1])\n\nFor `gix`, this fits the project\u2019s intended usage model: the `gix` crate is the application-facing `Repository` hub for Git functionality, while the gitoxide repo describes building custom applications from the lower-level crates rather than treating the CLI as the stable integration point. ([Docs.rs][2])"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 37,
+          "line_end": 39,
+          "snippet": "* **PyO3 + maturin** for a Python-first native bridge\n* **`gix`** as the canonical Git/repo-state layer\n* a very small API surface such as:"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 37,
+          "line_end": 39,
+          "snippet": "* **PyO3 + maturin** for a Python-first native bridge\n* **`gix`** as the canonical Git/repo-state layer\n* a very small API surface such as:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "runtime.python",
+      "kind": "runtime",
+      "title": "Python Orchestrator Runtime",
+      "canonical_terms": [
+        "python-first controller",
+        "python orchestrator"
+      ],
+      "aliases": [
+        "controller runtime"
+      ],
+      "description": "Primary orchestration runtime above deterministic adapters and schema-validated artifacts.",
+      "relations": {
+        "uses": [
+          "bridge.python_rust.pyo3_maturin",
+          "tool.just",
+          "tool.mise"
+        ],
+        "emits": [
+          "artifact.workflow_state",
+          "artifact.review_packet"
+        ]
+      },
+      "query_terms": [
+        "Python-first controller",
+        "Python lane",
+        "Python orchestrator"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 45,
+          "line_end": 47,
+          "snippet": "A **Python-first controller** should use a **thin Rust adapter** built with:\n\n* **PyO3 + maturin**"
+        },
+        {
+          "file": "git.md",
+          "line_start": 1,
+          "line_end": 3,
+          "snippet": "Yes. For a **Python-first controller**, I would choose **PyO3 + maturin** over Wasm.\n\nPyO3 is the Rust binding layer for Python and is used to create native Python extension modules. maturin is the packaging/build tool around that workflow; it supports PyO3 bindings, auto-detects them from `Cargo.toml`, and handles local development and wheel building. PyO3 also documents `abi3` support for building wheels compatible across multiple Python versions when you can live within the limited stable Python C API. ([PyO3][1])"
+        },
+        {
+          "file": "git.md",
+          "line_start": 19,
+          "line_end": 21,
+          "snippet": "* all Git policy stays in Rust or your Python orchestrator, not in the model\n\nExpose a narrow API like:"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 47,
+          "line_end": 49,
+          "snippet": "* `uv` stays in the Python lane\n* deterministic repo control stays small and bounded\n* adapters should not become policy authority"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 10,
+          "line_end": 12,
+          "snippet": "- **`uv`**: Python lane inside that substrate\n- **`just-mcp`**: deterministic repo control plane\n- **`code-mcp`**: exploratory, stateful, programmable escape hatch"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 63,
+          "line_end": 65,
+          "snippet": "## Python lane\n\nUse **`uv`** inside the substrate for Python-specific concerns."
+        }
+      ]
+    },
+    {
+      "anchor_id": "adapter.diff.sem",
+      "kind": "adapter",
+      "title": "Semantic Diff Enrichment",
+      "canonical_terms": [
+        "sem",
+        "semantic diff"
+      ],
+      "aliases": [
+        "entity diff layer",
+        "impact enrichment"
+      ],
+      "description": "Semantic diff lens that enriches canonical repo facts with changed entities, types, names, and impact metadata.",
+      "relations": {
+        "depends_on": [
+          "adapter.git.gix"
+        ],
+        "feeds": [
+          "artifact.diff_state",
+          "artifact.review_packet"
+        ]
+      },
+      "query_terms": [
+        "`sem`",
+        "semantic diff",
+        "entity-aware diffs",
+        "diff enrichment"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 62,
+          "line_end": 64,
+          "snippet": "`sem` was adopted as the **semantic diff lens**.\n\n### Role"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 67,
+          "line_end": 69,
+          "snippet": "* **`sem`** = semantic/entity-level diff enrichment\n\nThe thread explicitly avoided giving `sem` ownership over repository truth. Its value is in compacting diffs into higher-signal structures for exploration, review prep, and artifact generation."
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 69,
+          "line_end": 71,
+          "snippet": "The thread explicitly avoided giving `sem` ownership over repository truth. Its value is in compacting diffs into higher-signal structures for exploration, review prep, and artifact generation.\n\n### Net effect"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 121,
+          "line_end": 123,
+          "snippet": "* `sem` for semantic exploration\n* `mise` as runner"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 130,
+          "line_end": 132,
+          "snippet": "* optional `sem` artifact for semantic review output\n\n### Remote repo"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 138,
+          "line_end": 140,
+          "snippet": "* `sem`\n* optionally a temp clone/worktree or before/after content pipeline\n* generally **not `hk`** by default"
+        }
+      ]
+    },
+    {
+      "anchor_id": "tool.hk",
+      "kind": "tool",
+      "title": "hk Validation Executor",
+      "canonical_terms": [
+        "hk"
+      ],
+      "aliases": [
+        "hook executor",
+        "repo hygiene executor"
+      ],
+      "description": "File-aware hook and changed-file validation executor under just and mise. Projected config, never authority.",
+      "relations": {
+        "under": [
+          "tool.just",
+          "tool.mise"
+        ],
+        "validates": [
+          "artifact.validation_report"
+        ],
+        "configured_by": [
+          "projection.config"
+        ]
+      },
+      "query_terms": [
+        "`hk`",
+        "changed-file",
+        "hook execution",
+        "repo-hygiene execution engine"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 25,
+          "line_end": 27,
+          "snippet": "The thread consistently avoided making low-level tools into their own public surfaces. `hk` in particular was placed **under `just`**, not beside it, and `just-mcp` was kept intentionally small and verb-oriented rather than exposing raw adapter internals. \n\n### Implication"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 77,
+          "line_end": 79,
+          "snippet": "## 5. `mise` + `hk` direction\n\n### Accepted direction"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 81,
+          "line_end": 83,
+          "snippet": "`hk` fits as a **deterministic local execution adapter**, not as control-plane authority.\n\nThat role was described very clearly in the uploaded review:"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 85,
+          "line_end": 87,
+          "snippet": "* `hk` sits under `just`\n* `mise` owns the tool graph and execution substrate\n* `hk.pkl` should be **projected/generated**, not treated as authority"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 88,
+          "line_end": 90,
+          "snippet": "* `just-mcp` should expose small repo verbs, not raw `hk` internals\n* `code-mcp` is only for debugging, generation, or migration work"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 91,
+          "line_end": 93,
+          "snippet": "### Architectural value extracted from `hk`\n\nThe high-signal patterns the thread pulled out were:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "adapter.github",
+      "kind": "adapter",
+      "title": "GitHub Workflow Adapter",
+      "canonical_terms": [
+        "GitHub API",
+        "gh"
+      ],
+      "aliases": [
+        "github orchestration"
+      ],
+      "description": "Adapter layer for issue, branch, PR, and workflow state reconciliation as deterministic workflows.",
+      "relations": {
+        "feeds": [
+          "artifact.workflow_state",
+          "artifact.packet_run"
+        ],
+        "governed_by": [
+          "artifact.packet_plan"
+        ]
+      },
+      "query_terms": [
+        "GitHub orchestration",
+        "GitHub API",
+        "gh",
+        "workflow state"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 12,
+          "line_end": 14,
+          "snippet": "The design intent is to turn recurring repo and diff workflows into **explicit local commands** rather than re-solving them through prompts.\n\n---"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 54,
+          "line_end": 56,
+          "snippet": "Include this as an **internal backend dependency**, not as a top-level pillar of the CLI. The thread treated it as the repo-truth layer that feeds higher-level flows, not as a standalone user-facing product. \n\n---"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 69,
+          "line_end": 71,
+          "snippet": "The thread explicitly avoided giving `sem` ownership over repository truth. Its value is in compacting diffs into higher-signal structures for exploration, review prep, and artifact generation.\n\n### Net effect"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 93,
+          "line_end": 95,
+          "snippet": "The high-signal patterns the thread pulled out were:\n\n* **read-first / write-late**"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 155,
+          "line_end": 157,
+          "snippet": "* mirroring all of Git through Python bindings\n* packaging/distribution polish before workflow proof"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 179,
+          "line_end": 181,
+          "snippet": "This became a repo-wide rule, not just an `hk` insight:\ninspect early, narrow the mutation set, minimize write windows."
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.repo_state",
+      "kind": "artifact",
+      "title": "Repo State Artifact",
+      "canonical_terms": [
+        "repo state"
+      ],
+      "aliases": [
+        "repo facts"
+      ],
+      "description": "Structured capture of head, status, branches, changed files, and revision resolution.",
+      "relations": {
+        "produced_by": [
+          "adapter.git.gix"
+        ],
+        "normalized_by": [
+          "authority.kernel"
+        ]
+      },
+      "query_terms": [
+        "repo state",
+        "status",
+        "head",
+        "changed_files"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 210,
+          "line_end": 212,
+          "snippet": "-> canonical repo state and revision truth\n\nsem"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 50,
+          "line_end": 52,
+          "snippet": "The intended shape is a **thin-extension / thick-domain-core** design with a narrow Python API and no attempt to mirror all of Git. The recommended first functions were small primitives like `head`, `status`, `changed_files`, and revision resolution. \n\n### Inclusion decision"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 50,
+          "line_end": 52,
+          "snippet": "The intended shape is a **thin-extension / thick-domain-core** design with a narrow Python API and no attempt to mirror all of Git. The recommended first functions were small primitives like `head`, `status`, `changed_files`, and revision resolution. \n\n### Inclusion decision"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 50,
+          "line_end": 52,
+          "snippet": "The intended shape is a **thin-extension / thick-domain-core** design with a narrow Python API and no attempt to mirror all of Git. The recommended first functions were small primitives like `head`, `status`, `changed_files`, and revision resolution. \n\n### Inclusion decision"
+        },
+        {
+          "file": "git.md",
+          "line_start": 23,
+          "line_end": 25,
+          "snippet": "* `status(repo_path) -> dict`\n* `head(repo_path) -> dict`\n* `list_branches(repo_path) -> list[str]`"
+        },
+        {
+          "file": "git.md",
+          "line_start": 172,
+          "line_end": 174,
+          "snippet": "* `status(path) -> dict`\n\nThen add:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.diff_state",
+      "kind": "artifact",
+      "title": "Diff State Artifact",
+      "canonical_terms": [
+        "diff state",
+        "semantic diff artifact"
+      ],
+      "aliases": [
+        "delta artifact"
+      ],
+      "description": "Structured diff output combining canonical changed-file truth with semantic delta enrichment.",
+      "relations": {
+        "produced_by": [
+          "adapter.git.gix",
+          "adapter.diff.sem"
+        ],
+        "used_by": [
+          "artifact.review_packet",
+          "artifact.validation_report"
+        ]
+      },
+      "query_terms": [
+        "diff state",
+        "structured JSON diff artifacts",
+        "semantic delta",
+        "diff artifact"
+      ],
+      "evidence_refs": [
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 12,
+          "line_end": 14,
+          "snippet": "So repo state, diff state, packet state, and workflow state should be captured as **structured artifacts**, validated and normalized through **CUE**, projected/rendered with **Jsonnet**, and only then optionally summarized by an LLM. The narrow Git-adapter approach and the \u201cstart small, do not mirror all of Git\u201d guidance came through clearly in the uploaded PyO3/gix note. \n\n## Public control surface"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 65,
+          "line_end": 67,
+          "snippet": "* structured JSON diff artifacts\n  * optional impact/graph-style follow-up"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 65,
+          "line_end": 67,
+          "snippet": "* structured JSON diff artifacts\n  * optional impact/graph-style follow-up"
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 44,
+          "line_end": 46,
+          "snippet": "* semantic delta extraction\n* structured review artifacts"
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 64,
+          "line_end": 66,
+          "snippet": "* **local owned repo, post-patch validation** \u2192 `hk` (+ optional semantic diff artifact)\n* **remote repo exploratory** \u2192 `sem` under `mise`, usually without `hk`"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.packet_plan",
+      "kind": "artifact",
+      "title": "Packet Plan",
+      "canonical_terms": [
+        "packet-plan",
+        "packet plan"
+      ],
+      "aliases": [
+        "desired state plan"
+      ],
+      "description": "Desired-state workflow plan that governs packet-runs and reconciles issue/branch/PR state.",
+      "relations": {
+        "governs": [
+          "artifact.packet_run",
+          "adapter.github"
+        ],
+        "normalized_by": [
+          "authority.kernel"
+        ]
+      },
+      "query_terms": [
+        "packet-plan",
+        "packet plan",
+        "desired state"
+      ],
+      "evidence_refs": [
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 108,
+          "line_end": 110,
+          "snippet": "## Packet-plan driven orchestration\n\nA major architectural direction was that **packet-runs are subordinate to packet-plans**."
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 110,
+          "line_end": 112,
+          "snippet": "A major architectural direction was that **packet-runs are subordinate to packet-plans**.\n\nThat leads to:"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 114,
+          "line_end": 116,
+          "snippet": "* **packet-plan** = desired state\n* **Issues / Labels / Milestones / PRs / Branches** = observed runtime state\n* orchestration = reconciliation between desired and observed state"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 140,
+          "line_end": 142,
+          "snippet": "* packet-plan determines required issue/branch/PR state\n* local worktree and branch are ensured deterministically\n* patch work happens in a packet-bound branch/worktree"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 159,
+          "line_end": 161,
+          "snippet": "* packet-plan definitions\n* workflow/state rules"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 197,
+          "line_end": 199,
+          "snippet": "* **packet-plan-driven reconciliation**\n* **structured artifacts instead of repeated prose**\n* **LLM only for residual judgment and communication**"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.packet_run",
+      "kind": "artifact",
+      "title": "Packet Run",
+      "canonical_terms": [
+        "packet-run",
+        "packet run"
+      ],
+      "aliases": [
+        "observed execution state"
+      ],
+      "description": "Observed execution state subordinate to a packet plan, including branch/worktree/PR lifecycle and validation outputs.",
+      "relations": {
+        "subordinate_to": [
+          "artifact.packet_plan"
+        ],
+        "includes": [
+          "artifact.validation_report",
+          "artifact.review_packet"
+        ]
+      },
+      "query_terms": [
+        "packet-run",
+        "packet run",
+        "branch/worktree",
+        "validation and review artifacts"
+      ],
+      "evidence_refs": [
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 110,
+          "line_end": 112,
+          "snippet": "A major architectural direction was that **packet-runs are subordinate to packet-plans**.\n\nThat leads to:"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 201,
+          "line_end": 201,
+          "snippet": "In short: the direction is a **policy-driven, artifact-first, deterministic repo/workflow system** designed specifically to drive Git, repo-context, and packet-run token burn down to near zero."
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 98,
+          "line_end": 100,
+          "snippet": "* generating post-packet run reviews\n\nThe conclusion was that these should not be re-inferred conversationally. They should instead be compiled into **structured recurring artifacts**, for example:"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 142,
+          "line_end": 144,
+          "snippet": "* patch work happens in a packet-bound branch/worktree\n* validation and review artifacts are emitted automatically\n* PR and issue state reconcile against labels and milestones"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 143,
+          "line_end": 145,
+          "snippet": "* validation and review artifacts are emitted automatically\n* PR and issue state reconcile against labels and milestones\n* merge and sync actions close the loop"
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 75,
+          "line_end": 77,
+          "snippet": "* post-packet run reviews\n\nThese were framed as good candidates for:"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.workflow_state",
+      "kind": "artifact",
+      "title": "Workflow State Artifact",
+      "canonical_terms": [
+        "workflow state"
+      ],
+      "aliases": [
+        "reconciliation state"
+      ],
+      "description": "Structured representation of workflow status across repo, GitHub, and controller transitions.",
+      "relations": {
+        "produced_by": [
+          "runtime.python",
+          "adapter.github"
+        ],
+        "normalized_by": [
+          "authority.kernel"
+        ]
+      },
+      "query_terms": [
+        "workflow state",
+        "state-machine",
+        "workflow orchestration"
+      ],
+      "evidence_refs": [
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 12,
+          "line_end": 14,
+          "snippet": "So repo state, diff state, packet state, and workflow state should be captured as **structured artifacts**, validated and normalized through **CUE**, projected/rendered with **Jsonnet**, and only then optionally summarized by an LLM. The narrow Git-adapter approach and the \u201cstart small, do not mirror all of Git\u201d guidance came through clearly in the uploaded PyO3/gix note. \n\n## Public control surface"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 187,
+          "line_end": 189,
+          "snippet": "* **GitHub API + `gh`** = workflow state and automation adapters\n* **CUE + Jsonnet** = policy, normalization, rendering, and config projection\n* **LLM** = only last-mile synthesis, ambiguity handling, and narrative output"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 118,
+          "line_end": 120,
+          "snippet": "This reduces LLM inference because a large share of \u201cwhat next?\u201d becomes a state-machine problem instead of a prompt problem.\n\n## GitHub orchestration as first-class"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 122,
+          "line_end": 124,
+          "snippet": "The thread elevated workflow orchestration to a first-class concern, with two main adapters:\n\n* **GitHub API** for authoritative structured state reads/writes"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 196,
+          "line_end": 198,
+          "snippet": "* **deterministic workflow orchestration**\n* **packet-plan-driven reconciliation**\n* **structured artifacts instead of repeated prose**"
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 225,
+          "line_end": 227,
+          "snippet": "Workflow state: GitHub issues/labels/milestones/PRs/branches\nLLM role: residual synthesis only\n```"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.review_packet",
+      "kind": "artifact",
+      "title": "Review Packet",
+      "canonical_terms": [
+        "review artifact",
+        "review packet"
+      ],
+      "aliases": [
+        "review context artifact"
+      ],
+      "description": "Artifact bundle used for review, synthesis, and human communication, built from repo and diff facts.",
+      "relations": {
+        "built_from": [
+          "artifact.repo_state",
+          "artifact.diff_state",
+          "artifact.workflow_state"
+        ],
+        "summarized_by": [
+          "policy.llm_last"
+        ]
+      },
+      "query_terms": [
+        "review artifacts",
+        "review packet",
+        "post-packet run reviews"
+      ],
+      "evidence_refs": [
+        {
+          "file": "project_thread_consolidation.json",
+          "line_start": 25,
+          "line_end": 27,
+          "snippet": "\"project-level synthesis and review packet production\",\n      \"administrative/practical guidance\"\n    ],"
+        },
+        {
+          "file": "project_thread_consolidation.md",
+          "line_start": 14,
+          "line_end": 16,
+          "snippet": "- **Secondary focus areas:** project-level synthesis and review packet production, administrative/practical guidance\n- **Dominant working style:** research and synthesis, architecture decomposition, monitoring and recurring reporting, tooling/workflow normalization"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 143,
+          "line_end": 145,
+          "snippet": "* validation and review artifacts are emitted automatically\n* PR and issue state reconcile against labels and milestones\n* merge and sync actions close the loop"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 98,
+          "line_end": 100,
+          "snippet": "* generating post-packet run reviews\n\nThe conclusion was that these should not be re-inferred conversationally. They should instead be compiled into **structured recurring artifacts**, for example:"
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 45,
+          "line_end": 47,
+          "snippet": "* structured review artifacts\n\nBut it should not replace the canonical repo-state layer."
+        },
+        {
+          "file": "scm-eval.md",
+          "line_start": 91,
+          "line_end": 93,
+          "snippet": "-> stable operator/review artifacts\n  -> optional LLM synthesis only where needed\n```"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.validation_report",
+      "kind": "artifact",
+      "title": "Validation Report",
+      "canonical_terms": [
+        "validation artifact",
+        "validation report"
+      ],
+      "aliases": [
+        "check report"
+      ],
+      "description": "Structured output from deterministic checks, hooks, and changed-file validation.",
+      "relations": {
+        "produced_by": [
+          "tool.hk",
+          "tool.just"
+        ],
+        "supports": [
+          "artifact.packet_run",
+          "artifact.review_packet"
+        ]
+      },
+      "query_terms": [
+        "validation",
+        "changed-file-aware checks",
+        "local validation"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 124,
+          "line_end": 126,
+          "snippet": "#### Post-patch validation\n\nUse:"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 128,
+          "line_end": 130,
+          "snippet": "* `hk` for changed-file-aware validation\n* `mise` for tool/task execution\n* optional `sem` artifact for semantic review output"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 216,
+          "line_end": 218,
+          "snippet": "-> local changed-file hygiene / post-patch validation / hook execution\n\nkernel authority"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 232,
+          "line_end": 234,
+          "snippet": "* **hk** handles local validation and hook execution\n* **authority remains above all of them**, with projected config and drift controls"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 232,
+          "line_end": 234,
+          "snippet": "* **hk** handles local validation and hook execution\n* **authority remains above all of them**, with projected config and drift controls"
+        },
+        {
+          "file": "hk_Repo_Analysis.md",
+          "line_start": 12,
+          "line_end": 14,
+          "snippet": "The maintainer defends `pkl` not as a novelty choice, but as a way to avoid building a large bespoke config/plugin system into `hk`. The stated benefits are built-in schema validation and richer configuration capabilities, while the acknowledged tradeoff is a still-young ecosystem and temporary tooling friction such as Java/runtime concerns. ([GitHub][1])\n\n* **The preferred integration style is explicit composition, not deep cross-tool inference.**"
+        }
+      ]
+    },
+    {
+      "anchor_id": "artifact.evidence_bundle",
+      "kind": "artifact",
+      "title": "Evidence Bundle",
+      "canonical_terms": [
+        "evidence bundle"
+      ],
+      "aliases": [
+        "promotion bundle"
+      ],
+      "description": "Bundle combining human-readable exploratory material and machine-readable promoted artifacts.",
+      "relations": {
+        "contains": [
+          "artifact.review_packet"
+        ],
+        "may_include": [
+          "runtime.marimo"
+        ]
+      },
+      "query_terms": [
+        "evidence bundle",
+        "evidence artifact",
+        "manifest.json"
+      ],
+      "evidence_refs": [
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 13,
+          "line_end": 15,
+          "snippet": "It should be treated as the **centerpiece of an evidence bundle**.\n\nThat bundle should preserve:"
+        },
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 51,
+          "line_end": 53,
+          "snippet": "### Evidence bundle lane\n\nIf the gate passes, the notebook is bundled together with the required machine-readable and verification material."
+        },
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 1,
+          "line_end": 3,
+          "snippet": "# Marimo Evidence Artifact Model\n\nUsing marimo with NDJSON and JSONL gives you a strong dual-artifact pattern:"
+        },
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 11,
+          "line_end": 13,
+          "snippet": "The notebook should not be treated as a standalone evidence artifact.\n\nIt should be treated as the **centerpiece of an evidence bundle**."
+        },
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 49,
+          "line_end": 51,
+          "snippet": "The gate should decide whether the notebook and its outputs can be promoted into an evidence artifact.\n\n### Evidence bundle lane"
+        },
+        {
+          "file": "marimo-artifacts.md",
+          "line_start": 86,
+          "line_end": 88,
+          "snippet": "manifest.json\n  env/\n    pyproject.toml"
+        }
+      ]
+    },
+    {
+      "anchor_id": "projection.config",
+      "kind": "projection",
+      "title": "Projected Adapter Config",
+      "canonical_terms": [
+        "projected/generated config",
+        "projection"
+      ],
+      "aliases": [
+        "generated adapter config"
+      ],
+      "description": "Generated configuration for adapters such as hk and mise, derived from kernel authority rather than hand-maintained.",
+      "relations": {
+        "derived_from": [
+          "authority.kernel"
+        ],
+        "configures": [
+          "tool.hk",
+          "tool.mise"
+        ]
+      },
+      "query_terms": [
+        "projected/generated",
+        "projection over manual sync",
+        "projected config"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 87,
+          "line_end": 89,
+          "snippet": "* `hk.pkl` should be **projected/generated**, not treated as authority\n* `just-mcp` should expose small repo verbs, not raw `hk` internals\n* `code-mcp` is only for debugging, generation, or migration work"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 182,
+          "line_end": 184,
+          "snippet": "### Projection over manual sync\n\nGenerated/projection-based config was preferred over hand-maintained parallel files:"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 233,
+          "line_end": 235,
+          "snippet": "* **authority remains above all of them**, with projected config and drift controls\n\nThat is the clearest architectural direction discussed in the thread."
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 90,
+          "line_end": 92,
+          "snippet": "Its config should be **projected/generated** from the main authority model, not treated as the source of truth. That placement came directly out of the uploaded `hk` architecture note. \n\n## Recurrent token-burners identified"
+        }
+      ]
+    },
+    {
+      "anchor_id": "policy.llm_last",
+      "kind": "policy",
+      "title": "LLM Last Policy",
+      "canonical_terms": [
+        "LLM last",
+        "LLM only last-mile synthesis"
+      ],
+      "aliases": [
+        "facts first rules second render third llm last"
+      ],
+      "description": "Policy that structured facts and rules precede rendering, with LLM use limited to residual synthesis and ambiguity handling.",
+      "relations": {
+        "applies_to": [
+          "artifact.review_packet",
+          "artifact.workflow_state"
+        ],
+        "governed_by": [
+          "authority.kernel"
+        ]
+      },
+      "query_terms": [
+        "LLM last",
+        "LLM only",
+        "facts first",
+        "optional.*summarized by an LLM"
+      ],
+      "evidence_refs": [
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 10,
+          "line_end": 12,
+          "snippet": "* **LLM last**\n\nSo repo state, diff state, packet state, and workflow state should be captured as **structured artifacts**, validated and normalized through **CUE**, projected/rendered with **Jsonnet**, and only then optionally summarized by an LLM. The narrow Git-adapter approach and the \u201cstart small, do not mirror all of Git\u201d guidance came through clearly in the uploaded PyO3/gix note."
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 199,
+          "line_end": 201,
+          "snippet": "* **LLM only for residual judgment and communication**\n\nIn short: the direction is a **policy-driven, artifact-first, deterministic repo/workflow system** designed specifically to drive Git, repo-context, and packet-run token burn down to near zero."
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 7,
+          "line_end": 9,
+          "snippet": "* **facts first**\n* **rules second**\n* **render third**"
+        },
+        {
+          "file": "repo_workflow_control_plane.md",
+          "line_start": 12,
+          "line_end": 14,
+          "snippet": "So repo state, diff state, packet state, and workflow state should be captured as **structured artifacts**, validated and normalized through **CUE**, projected/rendered with **Jsonnet**, and only then optionally summarized by an LLM. The narrow Git-adapter approach and the \u201cstart small, do not mirror all of Git\u201d guidance came through clearly in the uploaded PyO3/gix note. \n\n## Public control surface"
+        }
+      ]
+    },
+    {
+      "anchor_id": "interface.just_mcp",
+      "kind": "interface",
+      "title": "just-mcp Interface",
+      "canonical_terms": [
+        "just-mcp"
+      ],
+      "aliases": [
+        "deterministic repo MCP surface"
+      ],
+      "description": "Small MCP surface exposing deterministic repo verbs rather than one tool per recipe.",
+      "relations": {
+        "wraps": [
+          "tool.just"
+        ],
+        "part_of": [
+          "plane.control.public"
+        ]
+      },
+      "query_terms": [
+        "just-mcp",
+        "tiny deterministic repo control plane",
+        "just_catalog",
+        "just_run"
+      ],
+      "evidence_refs": [
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 25,
+          "line_end": 27,
+          "snippet": "The thread consistently avoided making low-level tools into their own public surfaces. `hk` in particular was placed **under `just`**, not beside it, and `just-mcp` was kept intentionally small and verb-oriented rather than exposing raw adapter internals. \n\n### Implication"
+        },
+        {
+          "file": "Token-burn_Guardrail_Evaluation.md",
+          "line_start": 88,
+          "line_end": 90,
+          "snippet": "* `just-mcp` should expose small repo verbs, not raw `hk` internals\n* `code-mcp` is only for debugging, generation, or migration work"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 11,
+          "line_end": 13,
+          "snippet": "- **`just-mcp`**: deterministic repo control plane\n- **`code-mcp`**: exploratory, stateful, programmable escape hatch\n- **optional `codex-delegate-mcp`**: coarse-grained higher-order delegation only"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 94,
+          "line_end": 96,
+          "snippet": "### `just-mcp`\n\nExpose a **small deterministic repo control plane**, not one MCP tool per recipe."
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 133,
+          "line_end": 135,
+          "snippet": "This belongs **beside** `just-mcp`, not instead of it.\n\n### `codex-delegate-mcp` (optional)"
+        },
+        {
+          "file": "integrated-architecture.md",
+          "line_start": 280,
+          "line_end": 282,
+          "snippet": "just-mcp/\n    code-mcp/\n    codex-delegate-mcp/"
+        }
+      ]
+    }
+  ]
+}

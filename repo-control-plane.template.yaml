@@ -1,0 +1,446 @@
+manifest_version: 0.1.0
+manifest_id: repo-control-plane-controller.template
+controller:
+  name: repo-control-plane-controller
+  objective: Replace repeated conversational reconstruction of repo state, diff state,
+    and workflow state with deterministic artifacts governed by semantic anchors.
+  summary: Proposal template for a semantic-anchor-driven control plane that keeps
+    authority above adapters, uses just as the command API, mise as substrate, treats
+    Git object/worktree state as canonical repo fact with gix as the preferred local
+    access adapter, uses sem as diff enrichment, hk as validation executor, and
+    keeps LLM usage only at the narrative edge.
+  status: proposal
+  owners:
+  - TBD
+  repo_roots:
+  - <repo-root>
+  non_goals:
+  - Do not mirror all of Git in Python.
+  - Do not make adapters or MCP surfaces policy authority.
+  - Do not turn the exploratory notebook/runtime plane into the build/release plane.
+  token_burn_problem:
+  - repeated conversational reconstruction of repo state
+  - repeated conversational reconstruction of diff state
+  - repeated branch/worktree/PR/issue lifecycle reconstruction
+  - repeated regeneration of review and evidence outputs from prose
+semantic_anchor_refs:
+- authority.kernel
+- plane.control.public
+- plane.control.deterministic
+- plane.workspace.exploratory
+- tool.bashly
+- tool.just
+- tool.mise
+- tool.hk
+- runtime.python
+- runtime.marimo
+- bridge.python_rust.pyo3_maturin
+- adapter.git.gix
+- adapter.diff.sem
+- adapter.github
+- interface.just_mcp
+- artifact.repo_state
+- artifact.diff_state
+- artifact.packet_plan
+- artifact.packet_run
+- artifact.workflow_state
+- artifact.review_packet
+- artifact.validation_report
+- artifact.evidence_bundle
+- projection.config
+- policy.llm_last
+authority:
+  anchor_ref: authority.kernel
+  contracts:
+  - schemas/repo-control-plane/*.schema.json
+  - contracts/*.json
+  legality:
+  - policy/*.cue
+  notes:
+  - authority covers normative contracts and legality only
+  - projection and drift checks are downstream control machinery, not authority by themselves
+execution_planes:
+- plane_id: authority_plane
+  summary: Normative plane for contracts and legality.
+  source_refs:
+  - schemas/repo-control-plane/*.schema.json
+  - contracts/*.json
+  - policy/*.cue
+- plane_id: deterministic_execution_plane
+  summary: Deterministic collection, reconciliation, validation, and rendering plane.
+  source_refs:
+  - render/*.jsonnet
+  - projections/*.py
+  - justfile
+  - hk.pkl
+- plane_id: promotion_plane
+  summary: Promotion and realization plane for durable accepted outcomes after review and gates.
+  source_refs:
+  - review/*
+  - evidence/*
+  - ci/check-projected-config.sh
+  - ci/verify-authority-parity.sh
+git_realization:
+  summary: Contract-first, bounded-batch, patch-promotion Git model.
+  token_burn_goal: replace repeated Git-centric state reconstruction with deterministic artifact capture and reconciliation
+  branch_roles:
+  - role: contract
+    base: main
+    purpose: introduce or amend contracts, schemas, legality rules, workflow gates, and validation surfaces
+    required_gates:
+    - authority_gate
+    - contract_package_gate
+    exit_condition: merged_to_main_before_new_batch_waves
+  - role: bounded_batch
+    base: main
+    purpose: execute a single planned bounded batch inside one integration worktree
+    worktree_rule: one_integration_worktree_per_bounded_batch
+    commit_rule: micro_commits_as_checkpoint_slices
+    required_gates:
+    - artifact_conformance_gate
+  promotion:
+    mode: patch_promotion
+    target: main
+    allow_direct_branch_history_promotion: false
+    decision_point: promotion_decision
+    post_promotion_gates:
+    - main_authority_gate
+    - main_contract_package_gate
+    - main_artifact_conformance_gate
+  batch_evidence:
+    required_fields:
+    - bounded_batch_id
+    - base_main_commit
+    - contract_basis_ref
+    - patch_hash
+    - validation_refs
+    - promoted_commit
+    - status
+substrates:
+- substrate_id: execution_substrate
+  anchor_ref: tool.mise
+  summary: Deterministic execution substrate expressed as key-value pairs, including
+    explicit tool selections.
+  key_values:
+  - key: tool_choice.command_api
+    value: tool.just
+    category: tool_choice
+    required: true
+  - key: tool_choice.runtime_manager
+    value: tool.mise
+    category: tool_choice
+    required: true
+  - key: tool_choice.cli_front_door
+    value: tool.bashly
+    category: tool_choice
+  - key: tool_choice.controller_runtime
+    value: runtime.python
+    category: tool_choice
+    required: true
+  - key: tool_choice.validation_executor
+    value: tool.hk
+    category: tool_choice
+    required: true
+  - key: tool_choice.git_adapter
+    value: adapter.git.gix
+    category: tool_choice
+    required: true
+  - key: tool_choice.diff_enricher
+    value: adapter.diff.sem
+    category: tool_choice
+  - key: tool_choice.github_adapter
+    value: adapter.github
+    category: tool_choice
+  - key: tool_choice.exploratory_runtime
+    value: runtime.marimo
+    category: tool_choice
+  - key: policy.execution_order
+    value: policy.llm_last
+    category: policy
+    required: true
+- substrate_id: projection_substrate
+  anchor_ref: projection.config
+  summary: Authority-derived projection substrate and output targets expressed as
+    key-value pairs.
+  key_values:
+  - key: parameter.config_projection_mode
+    value: authority-derived
+    category: parameter
+    required: true
+  - key: path.hk_config_target
+    value: hk.pkl
+    category: path
+  - key: path.mise_config_target
+    value: mise.toml
+    category: path
+  - key: capability.config_authority
+    value: authority.kernel
+    category: capability
+    required: true
+surfaces:
+  public:
+  - anchor_ref: tool.bashly
+    role: stable human-facing CLI front door
+  - anchor_ref: tool.just
+    role: single public repo command API
+  deterministic:
+  - anchor_ref: tool.just
+    role: workflow graph and verb layer
+  - anchor_ref: tool.mise
+    role: runtime and tool substrate
+  - anchor_ref: runtime.python
+    role: controller orchestrator
+  - anchor_ref: tool.hk
+    role: changed-file validation executor
+  - anchor_ref: adapter.git.gix
+    role: preferred local access adapter for canonical repo fact
+  - anchor_ref: adapter.diff.sem
+    role: semantic diff enrichment
+  - anchor_ref: adapter.github
+    role: workflow/PR/issue reconciliation
+  exploratory:
+  - anchor_ref: runtime.marimo
+    role: interactive exploratory workspace; not authority
+  interfaces:
+  - anchor_ref: interface.just_mcp
+    role: small deterministic MCP surface for repo verbs
+  adapters:
+  - anchor_ref: bridge.python_rust.pyo3_maturin
+    role: native bridge for Git primitives
+  - anchor_ref: adapter.git.gix
+    role: thin canonical repo-state adapter
+  - anchor_ref: adapter.diff.sem
+    role: semantic enrichment lens
+  - anchor_ref: tool.hk
+    role: projected hook/config execution layer
+  - anchor_ref: adapter.github
+    role: remote workflow state adapter
+artifacts:
+- artifact_anchor_ref: artifact.repo_state
+  producer_refs:
+  - adapter.git.gix
+  normalization:
+  - Validate with schema
+  - Normalize with CUE
+  - Render with Jsonnet when needed
+  storage: artifacts/repo-state.json
+  token_burn_role: prevents repeated reconstruction of HEAD, branch, changed files, and revision truth
+  consumers:
+  - artifact.diff_state
+  - artifact.workflow_state
+  - artifact.review_packet
+- artifact_anchor_ref: artifact.diff_state
+  producer_refs:
+  - adapter.git.gix
+  - adapter.diff.sem
+  normalization:
+  - Merge canonical changed-file truth with semantic deltas
+  storage: artifacts/diff-state.json
+  token_burn_role: prevents repeated conversational diff interpretation
+  consumers:
+  - artifact.review_packet
+  - artifact.validation_report
+- artifact_anchor_ref: artifact.packet_plan
+  producer_refs:
+  - runtime.python
+  normalization:
+  - Desired-state schema validation
+  - Admission checks
+  storage: plans/packet-plan.yaml
+  state_role: desired
+  notes: Desired state for a bounded batch or planned wave.
+  token_burn_role: prevents repeated re-derivation of intended issue/branch/PR/worktree state
+  consumers:
+  - artifact.packet_run
+  - adapter.github
+  - artifact.workflow_state
+- artifact_anchor_ref: artifact.packet_run
+  producer_refs:
+  - runtime.python
+  - adapter.github
+  - tool.hk
+  normalization:
+  - Observed-state reconciliation
+  storage: runs/packet-run.json
+  state_role: observed
+  notes: Observed execution state for a bounded batch in a worktree lane.
+  token_burn_role: prevents repeated reconstruction of branch/worktree/validation/review state
+  consumers:
+  - artifact.review_packet
+  - artifact.workflow_state
+- artifact_anchor_ref: artifact.validation_report
+  producer_refs:
+  - tool.hk
+  - tool.just
+  normalization:
+  - Changed-file report normalization
+  storage: artifacts/validation-report.json
+  state_role: observed
+  token_burn_role: prevents repeated retelling of validation outcomes
+  consumers:
+  - artifact.packet_run
+  - artifact.review_packet
+- artifact_anchor_ref: artifact.review_packet
+  producer_refs:
+  - runtime.python
+  normalization:
+  - Assemble from repo/diff/workflow artifacts
+  - Deterministic review packet only after facts are stable
+  storage: review/review-packet.json
+  state_role: observed
+  token_burn_role: prevents repeated prose synthesis over already stable facts
+  consumers:
+  - artifact.evidence_bundle
+  - policy.llm_last
+- artifact_anchor_ref: artifact.workflow_state
+  producer_refs:
+  - runtime.python
+  - adapter.github
+  normalization:
+  - Reconcile desired and observed workflow position
+  storage: artifacts/workflow-state.json
+  state_role: observed
+  token_burn_role: prevents repeated reconciliation of issue, branch, PR, and promotion position
+  consumers:
+  - artifact.review_packet
+  - artifact.evidence_bundle
+- artifact_anchor_ref: artifact.evidence_bundle
+  producer_refs:
+  - runtime.python
+  normalization:
+  - Assemble deterministic evidence bundle from stable structured artifacts and promotion records
+  storage: evidence/evidence-bundle.json
+  state_role: promoted
+  token_burn_role: prevents repeated reassembly of decision basis before communication
+  consumers:
+  - policy.llm_last
+workflows:
+- workflow_id: packet-plan-reconcile
+  summary: Desired-state packet plan drives reconciliation of local repo, branch/worktree,
+    validation, GitHub state, and promotion readiness.
+  desired_state_artifacts:
+  - artifact.packet_plan
+  observed_state_artifacts:
+  - artifact.repo_state
+  - artifact.diff_state
+  - artifact.validation_report
+  - artifact.workflow_state
+  - artifact.packet_run
+  executor_refs:
+  - tool.just
+  - tool.mise
+  - runtime.python
+  - adapter.git.gix
+  - tool.hk
+  - adapter.github
+  steps:
+  - step_id: capture-repo-facts
+    action: Collect canonical repo facts into repo_state.
+    mode: deterministic
+    actor_refs:
+    - adapter.git.gix
+    inputs: []
+    outputs:
+    - artifact.repo_state
+  - step_id: enrich-diff
+    action: Build semantic diff artifact.
+    mode: deterministic
+    actor_refs:
+    - adapter.diff.sem
+    inputs:
+    - artifact.repo_state
+    outputs:
+    - artifact.diff_state
+  - step_id: reconcile-plan
+    action: Compare desired and observed state, including branch/worktree and promotion position.
+    mode: deterministic
+    actor_refs:
+    - runtime.python
+    - adapter.github
+    inputs:
+    - artifact.packet_plan
+    - artifact.repo_state
+    outputs:
+    - artifact.workflow_state
+  - step_id: run-validation
+    action: Execute changed-file checks.
+    mode: deterministic
+    actor_refs:
+    - tool.hk
+    - tool.just
+    inputs:
+    - artifact.diff_state
+    outputs:
+    - artifact.validation_report
+  - step_id: assemble-review
+    action: Assemble review packet from normalized artifacts.
+    mode: deterministic
+    actor_refs:
+    - runtime.python
+    inputs:
+    - artifact.repo_state
+    - artifact.diff_state
+    - artifact.workflow_state
+    - artifact.validation_report
+    outputs:
+    - artifact.review_packet
+  - step_id: assemble-evidence
+    action: Assemble deterministic evidence bundle from stable structured artifacts.
+    mode: deterministic
+    actor_refs:
+    - runtime.python
+    inputs:
+    - artifact.review_packet
+    - artifact.workflow_state
+    outputs:
+    - artifact.evidence_bundle
+  - step_id: narrative-edge
+    action: Use LLM only for residual synthesis and communication over existing evidence.
+    mode: judgment
+    actor_refs:
+    - policy.llm_last
+    inputs:
+    - artifact.review_packet
+    - artifact.evidence_bundle
+    outputs: []
+policies:
+- policy_anchor_ref: policy.llm_last
+  rule: Facts first, rules second, render third, LLM last.
+  enforcement:
+  - Require structured repo/diff/workflow artifacts before narrative generation.
+  - Require deterministic evidence bundle assembly before narrative synthesis.
+  - Block adapter surfaces from becoming authority sources.
+  - Prefer deterministic replayable tasks for repeatable work.
+  - Keep Git realization rules explicit and outside conversational reconstruction.
+projections:
+- projection_id: project-hk-config
+  source_authority_refs:
+  - authority.kernel
+  - projection.config
+  targets:
+  - hk.pkl
+  format: pkl
+  notes: Generated from authority; never hand-maintained as source of truth.
+- projection_id: project-mise-config
+  source_authority_refs:
+  - authority.kernel
+  - projection.config
+  targets:
+  - mise.toml
+  format: toml
+  notes: Projected substrate config with explicit task/runtime bindings.
+- projection_id: just-catalog
+  source_authority_refs:
+  - authority.kernel
+  targets:
+  - just/
+  format: other
+  notes: Generate or verify just module surface from authority-controlled workflow
+    definitions.
+anti_patterns:
+- Flattening the repo into dozens of MCP tools.
+- Making just, mise, hk, or code-mcp the policy authority.
+- Mirroring all Git functionality into the controller boundary.
+- Using ACP/notebook runtime as the build or release plane.
+- Maintaining adapter config by hand when it can be projected from authority.
+source_evidence: []

@@ -1,0 +1,579 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/repo-control-plane-manifest.schema.json",
+  "title": "Repo Control Plane Manifest",
+  "description": "Schema for a semantic-anchor-driven repo control plane controller manifest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version",
+    "controller",
+    "semantic_anchor_refs",
+    "authority",
+    "substrates",
+    "surfaces",
+    "artifacts",
+    "workflows",
+    "policies"
+  ],
+  "properties": {
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "objective",
+        "summary",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "proposal",
+            "approved",
+            "active",
+            "deprecated"
+          ]
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "repo_roots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "non_goals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "semantic_anchor_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/anchorRef"
+      },
+      "uniqueItems": true
+    },
+    "authority": {
+      "$ref": "#/$defs/authority"
+    },
+    "surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public",
+        "deterministic",
+        "exploratory",
+        "interfaces",
+        "adapters"
+      ],
+      "properties": {
+        "public": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRef"
+          }
+        },
+        "deterministic": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRef"
+          }
+        },
+        "exploratory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRef"
+          }
+        },
+        "interfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRef"
+          }
+        },
+        "adapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentRef"
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/artifactSpec"
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/workflowSpec"
+      }
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/policySpec"
+      }
+    },
+    "projections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/projectionSpec"
+      },
+      "default": []
+    },
+    "anti_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "source_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceRef"
+      },
+      "default": []
+    },
+    "substrates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/substrateSpec"
+      }
+    }
+  },
+  "$defs": {
+    "anchorRef": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9_]+)+$"
+    },
+    "componentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_ref",
+        "role"
+      ],
+      "properties": {
+        "anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor_ref",
+        "contracts",
+        "legality",
+        "projection",
+        "drift_control"
+      ],
+      "properties": {
+        "anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "contracts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legality": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "projection": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "drift_control": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "artifactSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_anchor_ref",
+        "producer_refs",
+        "normalization",
+        "consumers"
+      ],
+      "properties": {
+        "artifact_anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "producer_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "normalization": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "storage": {
+          "type": "string"
+        },
+        "consumers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "workflowSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow_id",
+        "summary",
+        "desired_state_artifacts",
+        "observed_state_artifacts",
+        "executor_refs",
+        "steps"
+      ],
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "desired_state_artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "observed_state_artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "executor_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/workflowStep"
+          }
+        }
+      }
+    },
+    "workflowStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "action",
+        "mode"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "deterministic",
+            "exploratory",
+            "judgment"
+          ]
+        },
+        "actor_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        }
+      }
+    },
+    "policySpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_anchor_ref",
+        "rule"
+      ],
+      "properties": {
+        "policy_anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enforcement": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        }
+      }
+    },
+    "projectionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projection_id",
+        "source_authority_refs",
+        "targets"
+      ],
+      "properties": {
+        "projection_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "source_authority_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/anchorRef"
+          }
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "json",
+            "yaml",
+            "toml",
+            "pkl",
+            "cue",
+            "jsonnet",
+            "other"
+          ],
+          "default": "yaml"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "evidenceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "line_start"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "scalarValue": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "boolean"
+        }
+      ]
+    },
+    "keyValuePair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._/-]*$"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/scalarValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/scalarValue"
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/scalarValue"
+              }
+            }
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "tool_choice",
+            "runtime",
+            "path",
+            "policy",
+            "capability",
+            "parameter",
+            "other"
+          ],
+          "default": "other"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "substrateSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "substrate_id",
+        "summary",
+        "key_values"
+      ],
+      "properties": {
+        "substrate_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "anchor_ref": {
+          "$ref": "#/$defs/anchorRef"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key_values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/keyValuePair"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

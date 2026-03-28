@@ -1,0 +1,1002 @@
+[
+  {
+    "file": "Token-burn_Guardrail_Evaluation.md",
+    "format": "markdown",
+    "line_count": 235,
+    "char_count": 6436,
+    "heading_count": 33,
+    "headings": [
+      {
+        "level": 2,
+        "title": "Thread summary",
+        "line": 1
+      },
+      {
+        "level": 3,
+        "title": "1. Primary direction",
+        "line": 3
+      },
+      {
+        "level": 2,
+        "title": "2. Control-plane split",
+        "line": 16
+      },
+      {
+        "level": 3,
+        "title": "Chosen split",
+        "line": 18
+      },
+      {
+        "level": 3,
+        "title": "Implication",
+        "line": 27
+      },
+      {
+        "level": 2,
+        "title": "3. Git and repo-state direction",
+        "line": 41
+      },
+      {
+        "level": 3,
+        "title": "Accepted direction",
+        "line": 43
+      },
+      {
+        "level": 3,
+        "title": "Inclusion decision",
+        "line": 52
+      },
+      {
+        "level": 2,
+        "title": "4. Semantic diff direction",
+        "line": 58
+      },
+      {
+        "level": 3,
+        "title": "Accepted direction",
+        "line": 60
+      },
+      {
+        "level": 3,
+        "title": "Role",
+        "line": 64
+      },
+      {
+        "level": 3,
+        "title": "Net effect",
+        "line": 71
+      },
+      {
+        "level": 2,
+        "title": "5. `mise` + `hk` direction",
+        "line": 77
+      },
+      {
+        "level": 3,
+        "title": "Accepted direction",
+        "line": 79
+      },
+      {
+        "level": 3,
+        "title": "Architectural value extracted from `hk`",
+        "line": 91
+      },
+      {
+        "level": 3,
+        "title": "Key caution",
+        "line": 104
+      },
+      {
+        "level": 2,
+        "title": "6. Scenario model for diffs",
+        "line": 110
+      },
+      {
+        "level": 3,
+        "title": "Local owned repo",
+        "line": 114
+      },
+      {
+        "level": 4,
+        "title": "Pre-patch exploratory",
+        "line": 116
+      },
+      {
+        "level": 4,
+        "title": "Post-patch validation",
+        "line": 124
+      },
+      {
+        "level": 3,
+        "title": "Remote repo",
+        "line": 132
+      },
+      {
+        "level": 4,
+        "title": "Exploratory",
+        "line": 134
+      },
+      {
+        "level": 3,
+        "title": "Pattern behind this",
+        "line": 142
+      },
+      {
+        "level": 2,
+        "title": "7. What was explicitly deprioritized",
+        "line": 148
+      },
+      {
+        "level": 3,
+        "title": "Not chosen as first-class",
+        "line": 150
+      },
+      {
+        "level": 3,
+        "title": "Deferred",
+        "line": 158
+      },
+      {
+        "level": 2,
+        "title": "8. Core architectural principles that emerged",
+        "line": 166
+      },
+      {
+        "level": 3,
+        "title": "Deterministic outside, programmable inside",
+        "line": 168
+      },
+      {
+        "level": 3,
+        "title": "Read-first / write-late",
+        "line": 177
+      },
+      {
+        "level": 3,
+        "title": "Projection over manual sync",
+        "line": 182
+      },
+      {
+        "level": 3,
+        "title": "Explainability surfaces matter",
+        "line": 191
+      },
+      {
+        "level": 2,
+        "title": "9. Final direction in one block",
+        "line": 197
+      },
+      {
+        "level": 2,
+        "title": "10. Concise conclusion",
+        "line": 224
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 2
+  },
+  {
+    "file": "git.md",
+    "format": "markdown",
+    "line_count": 190,
+    "char_count": 5780,
+    "heading_count": 8,
+    "headings": [
+      {
+        "level": 2,
+        "title": "Recommended shape",
+        "line": 7
+      },
+      {
+        "level": 2,
+        "title": "Minimal project layout",
+        "line": 30
+      },
+      {
+        "level": 3,
+        "title": "`Cargo.toml`",
+        "line": 34
+      },
+      {
+        "level": 3,
+        "title": "`pyproject.toml`",
+        "line": 55
+      },
+      {
+        "level": 3,
+        "title": "`src/lib.rs`",
+        "line": 73
+      },
+      {
+        "level": 2,
+        "title": "Dev loop",
+        "line": 126
+      },
+      {
+        "level": 2,
+        "title": "Design advice",
+        "line": 148
+      },
+      {
+        "level": 2,
+        "title": "My recommendation",
+        "line": 166
+      }
+    ],
+    "url_count": 6,
+    "code_block_count": 5
+  },
+  {
+    "file": "hk_Repo_Analysis.md",
+    "format": "markdown",
+    "line_count": 71,
+    "char_count": 4426,
+    "heading_count": 4,
+    "headings": [
+      {
+        "level": 2,
+        "title": "Directions discussed in the thread",
+        "line": 3
+      },
+      {
+        "level": 2,
+        "title": "Architectural takeaway",
+        "line": 23
+      },
+      {
+        "level": 2,
+        "title": "Factored into your provided architecture",
+        "line": 41
+      },
+      {
+        "level": 2,
+        "title": "Condensed summary",
+        "line": 59
+      }
+    ],
+    "url_count": 1,
+    "code_block_count": 2
+  },
+  {
+    "file": "integrated-architecture.md",
+    "format": "markdown",
+    "line_count": 362,
+    "char_count": 8140,
+    "heading_count": 31,
+    "headings": [
+      {
+        "level": 1,
+        "title": "Integrated Architecture: marimo, ACP/MCP, just, mise, uv, and Adapter Boundaries",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "Core thesis",
+        "line": 3
+      },
+      {
+        "level": 2,
+        "title": "Public control plane",
+        "line": 20
+      },
+      {
+        "level": 3,
+        "title": "`just` responsibilities",
+        "line": 31
+      },
+      {
+        "level": 2,
+        "title": "Substrate layer",
+        "line": 44
+      },
+      {
+        "level": 2,
+        "title": "Python lane",
+        "line": 63
+      },
+      {
+        "level": 3,
+        "title": "Practical execution chain",
+        "line": 76
+      },
+      {
+        "level": 2,
+        "title": "MCP factoring",
+        "line": 92
+      },
+      {
+        "level": 3,
+        "title": "`just-mcp`",
+        "line": 94
+      },
+      {
+        "level": 3,
+        "title": "`code-mcp`",
+        "line": 113
+      },
+      {
+        "level": 3,
+        "title": "`codex-delegate-mcp` (optional)",
+        "line": 135
+      },
+      {
+        "level": 2,
+        "title": "Operating rule",
+        "line": 147
+      },
+      {
+        "level": 2,
+        "title": "marimo placement",
+        "line": 159
+      },
+      {
+        "level": 3,
+        "title": "marimo responsibilities",
+        "line": 163
+      },
+      {
+        "level": 3,
+        "title": "ACP responsibilities",
+        "line": 170
+      },
+      {
+        "level": 3,
+        "title": "MCP responsibilities around marimo",
+        "line": 180
+      },
+      {
+        "level": 3,
+        "title": "marimo stack",
+        "line": 190
+      },
+      {
+        "level": 2,
+        "title": "Hat model",
+        "line": 208
+      },
+      {
+        "level": 3,
+        "title": "Planner hat",
+        "line": 216
+      },
+      {
+        "level": 3,
+        "title": "Implementer hat",
+        "line": 224
+      },
+      {
+        "level": 3,
+        "title": "Reviewer hat",
+        "line": 232
+      },
+      {
+        "level": 2,
+        "title": "Recommended repo shape",
+        "line": 242
+      },
+      {
+        "level": 2,
+        "title": "Concrete command flow",
+        "line": 285
+      },
+      {
+        "level": 2,
+        "title": "Anti-patterns",
+        "line": 312
+      },
+      {
+        "level": 3,
+        "title": "1. Do not flatten the repo into dozens of MCP tools",
+        "line": 314
+      },
+      {
+        "level": 3,
+        "title": "2. Do not let `just` or `code-mcp` become policy authority",
+        "line": 318
+      },
+      {
+        "level": 3,
+        "title": "3. Do not make `mise` a competing front door",
+        "line": 327
+      },
+      {
+        "level": 3,
+        "title": "4. Do not use ACP as the build/release plane",
+        "line": 331
+      },
+      {
+        "level": 3,
+        "title": "5. Do not collapse runtime semantics and environment policy",
+        "line": 335
+      },
+      {
+        "level": 2,
+        "title": "Final recommendation",
+        "line": 339
+      },
+      {
+        "level": 2,
+        "title": "Short version",
+        "line": 352
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 6
+  },
+  {
+    "file": "marimo-agentic.md",
+    "format": "markdown",
+    "line_count": 137,
+    "char_count": 12853,
+    "heading_count": 11,
+    "headings": [
+      {
+        "level": 1,
+        "title": "marimo vs. awesome-agentic-patterns: category assessment",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "1. Context & Memory \u2014 Strong",
+        "line": 20
+      },
+      {
+        "level": 2,
+        "title": "2. Feedback Loops \u2014 Strong",
+        "line": 30
+      },
+      {
+        "level": 2,
+        "title": "3. Learning & Adaptation \u2014 Medium",
+        "line": 40
+      },
+      {
+        "level": 2,
+        "title": "4. Orchestration & Control \u2014 Medium",
+        "line": 50
+      },
+      {
+        "level": 2,
+        "title": "5. Reliability & Eval \u2014 Strong",
+        "line": 60
+      },
+      {
+        "level": 2,
+        "title": "6. Security & Safety \u2014 Medium-Low",
+        "line": 70
+      },
+      {
+        "level": 2,
+        "title": "7. Tool Use & Environment \u2014 Very Strong",
+        "line": 80
+      },
+      {
+        "level": 2,
+        "title": "8. UX & Collaboration \u2014 Very Strong",
+        "line": 90
+      },
+      {
+        "level": 2,
+        "title": "Bottom line",
+        "line": 100
+      },
+      {
+        "level": 2,
+        "title": "References",
+        "line": 123
+      }
+    ],
+    "url_count": 13,
+    "code_block_count": 0
+  },
+  {
+    "file": "marimo-artifacts.md",
+    "format": "markdown",
+    "line_count": 98,
+    "char_count": 2283,
+    "heading_count": 11,
+    "headings": [
+      {
+        "level": 1,
+        "title": "Marimo Evidence Artifact Model",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "Core principle",
+        "line": 9
+      },
+      {
+        "level": 2,
+        "title": "Recommended model",
+        "line": 23
+      },
+      {
+        "level": 3,
+        "title": "Exploratory lane",
+        "line": 25
+      },
+      {
+        "level": 3,
+        "title": "Deterministic lane",
+        "line": 33
+      },
+      {
+        "level": 3,
+        "title": "Gate lane",
+        "line": 45
+      },
+      {
+        "level": 3,
+        "title": "Evidence bundle lane",
+        "line": 51
+      },
+      {
+        "level": 2,
+        "title": "Why this is useful",
+        "line": 55
+      },
+      {
+        "level": 3,
+        "title": "Human-facing",
+        "line": 59
+      },
+      {
+        "level": 3,
+        "title": "Machine-facing",
+        "line": 68
+      },
+      {
+        "level": 2,
+        "title": "Recommended minimum bundle",
+        "line": 81
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 0
+  },
+  {
+    "file": "marimo_control_plane_map.md",
+    "format": "markdown",
+    "line_count": 165,
+    "char_count": 6771,
+    "heading_count": 17,
+    "headings": [
+      {
+        "level": 1,
+        "title": "marimo control-plane map",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "Recommended split",
+        "line": 3
+      },
+      {
+        "level": 3,
+        "title": "1. Notebook runtime plane \u2014 marimo owns this",
+        "line": 5
+      },
+      {
+        "level": 3,
+        "title": "2. ACP plane \u2014 mutable agent workflow",
+        "line": 19
+      },
+      {
+        "level": 3,
+        "title": "3. MCP plane \u2014 external inspection and structured context",
+        "line": 40
+      },
+      {
+        "level": 3,
+        "title": "4. Deterministic local task plane \u2014 repo/app automation",
+        "line": 70
+      },
+      {
+        "level": 2,
+        "title": "The operating model",
+        "line": 93
+      },
+      {
+        "level": 2,
+        "title": "Concrete capability map",
+        "line": 111
+      },
+      {
+        "level": 3,
+        "title": "Keep in runtime",
+        "line": 113
+      },
+      {
+        "level": 3,
+        "title": "Keep in ACP",
+        "line": 121
+      },
+      {
+        "level": 3,
+        "title": "Keep in MCP",
+        "line": 128
+      },
+      {
+        "level": 3,
+        "title": "Keep in deterministic local tasks",
+        "line": 136
+      },
+      {
+        "level": 2,
+        "title": "Anti-patterns to avoid",
+        "line": 144
+      },
+      {
+        "level": 3,
+        "title": "Do not use MCP for notebook mutation",
+        "line": 146
+      },
+      {
+        "level": 3,
+        "title": "Do not use ACP as your build/release plane",
+        "line": 150
+      },
+      {
+        "level": 3,
+        "title": "Do not collapse runtime and env policy",
+        "line": 154
+      },
+      {
+        "level": 2,
+        "title": "Bottom line",
+        "line": 158
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 1
+  },
+  {
+    "file": "project_thread_consolidation.json",
+    "format": "json",
+    "line_count": 830,
+    "char_count": 28471,
+    "heading_count": 0,
+    "headings": [],
+    "url_count": 0,
+    "code_block_count": 0
+  },
+  {
+    "file": "project_thread_consolidation.md",
+    "format": "markdown",
+    "line_count": 437,
+    "char_count": 21194,
+    "heading_count": 33,
+    "headings": [
+      {
+        "level": 1,
+        "title": "Project Thread Consolidation",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "Scope",
+        "line": 3
+      },
+      {
+        "level": 2,
+        "title": "Executive Summary",
+        "line": 10
+      },
+      {
+        "level": 2,
+        "title": "Normalization Rules",
+        "line": 17
+      },
+      {
+        "level": 2,
+        "title": "Theme Map",
+        "line": 26
+      },
+      {
+        "level": 3,
+        "title": "marimo-runtime-and-agentic-fit",
+        "line": 28
+      },
+      {
+        "level": 3,
+        "title": "agent-ecosystem-protocols-and-runners",
+        "line": 34
+      },
+      {
+        "level": 3,
+        "title": "codex-and-openai-operational-observability",
+        "line": 40
+      },
+      {
+        "level": 3,
+        "title": "structured-content-and-schema-workflows",
+        "line": 46
+      },
+      {
+        "level": 3,
+        "title": "project-control-and-review-ops",
+        "line": 52
+      },
+      {
+        "level": 3,
+        "title": "administrative-and-practical-ops",
+        "line": 58
+      },
+      {
+        "level": 2,
+        "title": "Counts",
+        "line": 64
+      },
+      {
+        "level": 3,
+        "title": "By Primary Domain",
+        "line": 66
+      },
+      {
+        "level": 3,
+        "title": "By Normalized Type",
+        "line": 79
+      },
+      {
+        "level": 2,
+        "title": "Cross-Thread Relationships",
+        "line": 98
+      },
+      {
+        "level": 2,
+        "title": "Normalized Thread Catalog",
+        "line": 112
+      },
+      {
+        "level": 3,
+        "title": "Thread Normalization and Output",
+        "line": 114
+      },
+      {
+        "level": 3,
+        "title": "New chat: Review problem_set and generate packet - kernel issue #5",
+        "line": 134
+      },
+      {
+        "level": 3,
+        "title": "Codex-CLI Token Tracking",
+        "line": 153
+      },
+      {
+        "level": 3,
+        "title": "Project Workstreams Summary",
+        "line": 171
+      },
+      {
+        "level": 3,
+        "title": "Branch \u00b7 MCP OSS Ecosystem Trends",
+        "line": 189
+      },
+      {
+        "level": 3,
+        "title": "Agent Task-Runner Evolution",
+        "line": 209
+      },
+      {
+        "level": 3,
+        "title": "skills",
+        "line": 228
+      },
+      {
+        "level": 3,
+        "title": "hats",
+        "line": 247
+      },
+      {
+        "level": 3,
+        "title": "Json-Structure Repo Analysis",
+        "line": 266
+      },
+      {
+        "level": 3,
+        "title": "Iran conflict update escalation and outcomes",
+        "line": 287
+      },
+      {
+        "level": 3,
+        "title": "OpenAI GitHub Activity Summary",
+        "line": 304
+      },
+      {
+        "level": 3,
+        "title": "Agentic AI OSS Trends",
+        "line": 322
+      },
+      {
+        "level": 3,
+        "title": "Form Review and Correction",
+        "line": 341
+      },
+      {
+        "level": 3,
+        "title": "48h Activity Analysis",
+        "line": 361
+      },
+      {
+        "level": 3,
+        "title": "Payment Processors for SMBs",
+        "line": 379
+      },
+      {
+        "level": 3,
+        "title": "marimo",
+        "line": 400
+      },
+      {
+        "level": 3,
+        "title": "marimo agentic-patterns",
+        "line": 419
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 0
+  },
+  {
+    "file": "repo_workflow_control_plane.md",
+    "format": "markdown",
+    "line_count": 201,
+    "char_count": 6495,
+    "heading_count": 16,
+    "headings": [
+      {
+        "level": 2,
+        "title": "Core direction",
+        "line": 1
+      },
+      {
+        "level": 2,
+        "title": "Public control surface",
+        "line": 14
+      },
+      {
+        "level": 2,
+        "title": "Repo and Git integration",
+        "line": 31
+      },
+      {
+        "level": 2,
+        "title": "Diff strategy",
+        "line": 49
+      },
+      {
+        "level": 3,
+        "title": "Canonical diff/state layer",
+        "line": 53
+      },
+      {
+        "level": 3,
+        "title": "Semantic diff layer",
+        "line": 58
+      },
+      {
+        "level": 2,
+        "title": "Local hygiene and validation",
+        "line": 73
+      },
+      {
+        "level": 2,
+        "title": "Recurrent token-burners identified",
+        "line": 92
+      },
+      {
+        "level": 2,
+        "title": "Packet-plan driven orchestration",
+        "line": 108
+      },
+      {
+        "level": 2,
+        "title": "GitHub orchestration as first-class",
+        "line": 120
+      },
+      {
+        "level": 2,
+        "title": "Worktree / branch / PR lifecycle direction",
+        "line": 136
+      },
+      {
+        "level": 2,
+        "title": "Authority model",
+        "line": 149
+      },
+      {
+        "level": 3,
+        "title": "Authority",
+        "line": 153
+      },
+      {
+        "level": 3,
+        "title": "Adapters",
+        "line": 162
+      },
+      {
+        "level": 2,
+        "title": "Overall target architecture",
+        "line": 177
+      },
+      {
+        "level": 2,
+        "title": "Final architectural summary",
+        "line": 191
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 0
+  },
+  {
+    "file": "scm-eval.md",
+    "format": "markdown",
+    "line_count": 233,
+    "char_count": 6937,
+    "heading_count": 12,
+    "headings": [
+      {
+        "level": 2,
+        "title": "Summary of technical and architectural directions",
+        "line": 1
+      },
+      {
+        "level": 3,
+        "title": "1. Public control plane",
+        "line": 3
+      },
+      {
+        "level": 2,
+        "title": "2. Repo/Git integration direction",
+        "line": 18
+      },
+      {
+        "level": 2,
+        "title": "3. Semantic diff direction",
+        "line": 34
+      },
+      {
+        "level": 2,
+        "title": "4. Local hygiene and validation",
+        "line": 49
+      },
+      {
+        "level": 2,
+        "title": "5. Deterministic artifact pipeline",
+        "line": 67
+      },
+      {
+        "level": 2,
+        "title": "6. Workflow orchestration direction",
+        "line": 95
+      },
+      {
+        "level": 2,
+        "title": "7. Authority and trust model",
+        "line": 125
+      },
+      {
+        "level": 2,
+        "title": "8. SCM precursor assessment",
+        "line": 147
+      },
+      {
+        "level": 2,
+        "title": "9. Rollback direction",
+        "line": 177
+      },
+      {
+        "level": 2,
+        "title": "10. Concrete next-direction items",
+        "line": 195
+      },
+      {
+        "level": 2,
+        "title": "Bottom line",
+        "line": 211
+      }
+    ],
+    "url_count": 0,
+    "code_block_count": 3
+  }
+]
